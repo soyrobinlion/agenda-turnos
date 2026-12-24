@@ -1,0 +1,21 @@
+meta {
+  name: 08 Reenviar verificación
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/resend-verification
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{testEmail}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

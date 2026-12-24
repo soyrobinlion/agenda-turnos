@@ -1,0 +1,25 @@
+meta {
+  name: 02 Verificar correo
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/verify-email
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "token": "{{verifyToken}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Copia el token del correo (consola de la API) a la variable verifyToken del entorno Local.
+}

@@ -13,17 +13,12 @@ import {
 
 type TransformInput = { value: unknown };
 
-const normalizeEmail = ({ value }: TransformInput): unknown =>
-  typeof value === 'string' ? value.trim().toLowerCase() : value;
-
-const trimText = ({ value }: TransformInput): unknown =>
-  typeof value === 'string' ? value.trim() : value;
+const normalizeEmail = ({ value }: TransformInput): unknown => typeof value === 'string' ? value.trim().toLowerCase() : value;
+const trimText = ({ value }: TransformInput): unknown => typeof value === 'string' ? value.trim() : value;
 
 const PASSWORD_LETTER_AND_NUMBER = /^(?=.*[A-Za-z])(?=.*\d).+$/;
-const PASSWORD_LENGTH_MESSAGE =
-  'La contraseña debe tener entre 8 y 128 caracteres';
-const PASSWORD_CONTENT_MESSAGE =
-  'La contraseña debe tener al menos una letra y un número';
+const PASSWORD_LENGTH_MESSAGE = 'La contraseña debe tener entre 8 y 128 caracteres';
+const PASSWORD_CONTENT_MESSAGE = 'La contraseña debe tener al menos una letra y un número';
 const EMAIL_MESSAGE = 'Correo electrónico inválido';
 const TERMS_MESSAGE = 'Debes aceptar los términos y la política de privacidad';
 

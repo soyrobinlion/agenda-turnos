@@ -10,7 +10,7 @@ async function bootstrap(): Promise<void> {
   // Todas las rutas empiezan por /api (por ejemplo, GET /api/health).
   app.setGlobalPrefix('api');
 
-  // Valida y limpia los datos que llegan a la API.
+  // Valida y limpia los datos que llegan a la API. 
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

@@ -1,0 +1,28 @@
+meta {
+  name: 01 Registro
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{testEmail}}",
+    "password": "{{testPassword}}",
+    "fullName": "Usuario Prueba",
+    "acceptTerms": true
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Crea la cuenta. El correo con el token aparece en la consola de la API.
+}
