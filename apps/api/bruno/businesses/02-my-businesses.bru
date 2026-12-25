@@ -1,0 +1,19 @@
+meta {
+  name: 02 Mis negocios
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/businesses/mine
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}

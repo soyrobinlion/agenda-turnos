@@ -1,0 +1,20 @@
+meta {
+  name: 08 Página pública del negocio
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/public/businesses/{{businessSlug}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.isAcceptingBookings: eq true
+}
+
+docs {
+  No requiere iniciar sesión. Es lo que verá un cliente al abrir el enlace o el QR.
+}

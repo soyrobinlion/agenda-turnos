@@ -1,0 +1,19 @@
+meta {
+  name: 03 Ver negocio
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/businesses/{{businessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}

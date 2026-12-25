@@ -1,0 +1,29 @@
+meta {
+  name: 04 Editar negocio
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/businesses/{{businessId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "phone": "3001234567",
+    "address": "Calle 1 # 2-3",
+    "slotIntervalMinutes": 15,
+    "cancellationWindowMinutes": 120
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.slotIntervalMinutes: eq 15
+}

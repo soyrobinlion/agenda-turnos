@@ -1,0 +1,33 @@
+meta {
+  name: 05 Crear servicio
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/services
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Corte de cabello",
+    "durationMinutes": 30,
+    "price": 25000
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("serviceId", res.body.id);
+  }
+}

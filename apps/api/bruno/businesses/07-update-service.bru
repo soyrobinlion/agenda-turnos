@@ -1,0 +1,27 @@
+meta {
+  name: 07 Editar servicio
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/businesses/{{businessId}}/services/{{serviceId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "durationMinutes": 45,
+    "price": 30000
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.durationMinutes: eq 45
+}

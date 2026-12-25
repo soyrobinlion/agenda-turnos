@@ -1,0 +1,19 @@
+meta {
+  name: 06 Listar servicios
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/businesses/{{businessId}}/services
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
