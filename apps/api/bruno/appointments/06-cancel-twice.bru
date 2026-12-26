@@ -1,0 +1,27 @@
+meta {
+  name: 06 Cancelar otra vez
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/appointments/{{appointmentId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Debe responder 409 con code NOT_CANCELLABLE.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 01 Horarios libres
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/public/businesses/{{businessSlug}}/availability?serviceId={{serviceId}}&date=2027-01-05
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.isAcceptingBookings: eq true
+  res.body.slots.length: gt 0
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.slots.length > 0) {
+    bru.setVar("slotStart", res.body.slots[0].startsAt);
+  }
+}
+
+docs {
+  Requiere un servicio activo (carpeta businesses, "05 Crear servicio") y horarios de trabajo (carpeta schedule, "02 Definir horarios"). 2027-01-05 es martes; si ya pasó esa fecha, cámbiala por una futura dentro de 60 días.
+}

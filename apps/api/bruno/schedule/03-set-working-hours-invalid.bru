@@ -1,0 +1,32 @@
+meta {
+  name: 03 Horarios inválidos (solapados)
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/businesses/{{businessId}}/working-hours
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "intervals": [
+      { "dayOfWeek": 1, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 1, "start": "12:00", "end": "18:00" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Debe responder 400 y no cambiar los horarios guardados.
+}

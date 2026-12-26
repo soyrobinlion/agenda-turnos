@@ -19,7 +19,7 @@ export class ServicesService {
   }
 
   async create(userId: string, businessId: string, dto: CreateServiceDto) {
-    await this.access.requireOwner(userId, businessId);
+    await this.access.requireOwnerWithAccess(userId, businessId);
     return this.prisma.service.create({
       data: {
         businessId,
@@ -38,7 +38,7 @@ export class ServicesService {
     serviceId: string,
     dto: UpdateServiceDto,
   ) {
-    await this.access.requireOwner(userId, businessId);
+    await this.access.requireOwnerWithAccess(userId, businessId);
     const result = await this.prisma.service.updateMany({
       where: { id: serviceId, businessId },
       data: {
@@ -63,7 +63,7 @@ export class ServicesService {
     businessId: string,
     serviceId: string,
   ): Promise<void> {
-    await this.access.requireOwner(userId, businessId);
+    await this.access.requireOwnerWithAccess(userId, businessId);
     const result = await this.prisma.service.updateMany({
       where: { id: serviceId, businessId },
       data: { isActive: false },

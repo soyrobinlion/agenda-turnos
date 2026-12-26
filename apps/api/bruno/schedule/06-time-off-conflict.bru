@@ -1,0 +1,30 @@
+meta {
+  name: 06 Bloqueo con conflicto
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/time-off
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "startsAt": "2027-01-05T10:00:00-05:00",
+    "endsAt": "2027-01-05T11:00:00-05:00"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Solo da 409 si existe un turno ese día. Aún no hay módulo de turnos: la guía crea uno de prueba con SQL.
+}

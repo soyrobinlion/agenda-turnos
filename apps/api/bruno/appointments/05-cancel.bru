@@ -1,0 +1,25 @@
+meta {
+  name: 05 Cancelar turno
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/appointments/{{appointmentId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "reason": "Cambio de planes"
+  }
+}
+
+assert {
+  res.status: eq 204
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 07 Eliminar bloqueo
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/businesses/{{businessId}}/time-off/{{timeOffId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 204
+}

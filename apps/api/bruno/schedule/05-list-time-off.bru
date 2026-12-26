@@ -1,0 +1,19 @@
+meta {
+  name: 05 Listar bloqueos
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/businesses/{{businessId}}/time-off
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}

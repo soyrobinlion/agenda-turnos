@@ -1,0 +1,41 @@
+meta {
+  name: 02 Definir horarios
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/businesses/{{businessId}}/working-hours
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "intervals": [
+      { "dayOfWeek": 1, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 1, "start": "14:00", "end": "18:00" },
+      { "dayOfWeek": 2, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 2, "start": "14:00", "end": "18:00" },
+      { "dayOfWeek": 3, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 3, "start": "14:00", "end": "18:00" },
+      { "dayOfWeek": 4, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 4, "start": "14:00", "end": "18:00" },
+      { "dayOfWeek": 5, "start": "09:00", "end": "13:00" },
+      { "dayOfWeek": 5, "start": "14:00", "end": "18:00" },
+      { "dayOfWeek": 6, "start": "09:00", "end": "13:00" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Reemplaza la semana completa. Para dejar un día cerrado, no incluyas tramos de ese día.
+}

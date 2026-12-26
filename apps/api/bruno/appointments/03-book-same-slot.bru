@@ -1,0 +1,31 @@
+meta {
+  name: 03 Reservar el mismo horario
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/appointments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "businessId": "{{businessId}}",
+    "serviceId": "{{serviceId}}",
+    "startsAt": "{{slotStart}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Debe responder 409 con code SLOT_UNAVAILABLE: el horario ya está ocupado.
+}
