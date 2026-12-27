@@ -1,0 +1,31 @@
+meta {
+  name: 07 Bloquear cliente
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/businesses/{{businessId}}/clients/{{clientUserId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "isBlocked": true,
+    "ownerNotes": "Prueba de bloqueo"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.isBlocked: eq true
+}
+
+docs {
+  En estas pruebas el dueño y el cliente son la misma cuenta, así que se bloquea a sí mismo. Es solo para comprobar la regla.
+}

@@ -13,6 +13,7 @@ import { Throttle } from '@nestjs/throttler';
 import { CurrentUser, Public } from '../auth/auth.decorators';
 import type { AuthUser } from '../auth/auth.types';
 import { perMinute } from '../common/throttle';
+import { NotificationsService } from '../notifications/notifications.service';
 import {
   AvailabilityQueryDto,
   CancelAppointmentDto,
@@ -37,12 +38,17 @@ export class PublicAvailabilityController {
 
 @Controller('appointments')
 export class AppointmentsController {
-  constructor(private readonly appointments: AppointmentsService) {}
+  constructor(
+    private readonly appointments: AppointmentsService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   @Throttle(perMinute(10))
   @Post()
-  book(@CurrentUser() user: AuthUser, @Body() dto: CreateAppointmentDto) {
-    return this.appointments.book(user.id, dto);
+  async book(@CurrentUser() user: AuthUser, @Body() dto: CreateAppointmentDto) {
+    const appointment = await this.appointments.book(user.id, dto);
+    void this.notifications.appointmentBooked(appointment.id);
+    return appointment;
   }
 
   @Get('mine')
@@ -58,5 +64,6 @@ export class AppointmentsController {
     @Body() dto: CancelAppointmentDto,
   ): Promise<void> {
     await this.appointments.cancel(user.id, appointmentId, dto.reason);
+    void this.notifications.appointmentCancelled(appointmentId, 'CLIENT');
   }
 }

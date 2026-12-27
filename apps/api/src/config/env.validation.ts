@@ -62,6 +62,14 @@ export function validateEnv(
     }
   }
 
+  const pushProvider = text('PUSH_PROVIDER', 'console');
+  if (!['console', 'expo'].includes(pushProvider)) {
+    errors.push('PUSH_PROVIDER debe ser console o expo');
+  }
+  if (pushProvider === 'console' && nodeEnv === 'production') {
+    errors.push('PUSH_PROVIDER=console no se permite en producción');
+  }
+
   const webAppUrl = text('WEB_APP_URL', 'http://localhost:3001');
   if (!/^https?:\/\/.+/.test(webAppUrl)) {
     errors.push('WEB_APP_URL debe empezar por http:// o https://');
@@ -81,6 +89,7 @@ export function validateEnv(
     REFRESH_TOKEN_TTL_DAYS: refreshDays,
     EMAIL_PROVIDER: emailProvider,
     EMAIL_FROM: text('EMAIL_FROM', 'Agenda de turnos <no-reply@example.com>'),
+    PUSH_PROVIDER: pushProvider,
     WEB_APP_URL: webAppUrl.replace(/\/+$/, ''),
     APP_NAME: text('APP_NAME', 'Agenda de turnos'),
     LEGAL_TERMS_VERSION: text('LEGAL_TERMS_VERSION', 'borrador-1'),

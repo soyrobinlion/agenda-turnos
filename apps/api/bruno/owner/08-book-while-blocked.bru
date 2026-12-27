@@ -1,0 +1,31 @@
+meta {
+  name: 08 Reservar estando bloqueado
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/appointments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "businessId": "{{businessId}}",
+    "serviceId": "{{serviceId}}",
+    "startsAt": "{{slotStart}}"
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Debe responder 403 con code CLIENT_BLOCKED.
+}

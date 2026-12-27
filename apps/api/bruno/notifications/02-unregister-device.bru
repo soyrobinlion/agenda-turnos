@@ -1,0 +1,25 @@
+meta {
+  name: 02 Quitar dispositivo
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/devices/unregister
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]"
+  }
+}
+
+assert {
+  res.status: eq 204
+}

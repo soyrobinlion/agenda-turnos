@@ -1,0 +1,26 @@
+meta {
+  name: 09 Desbloquear cliente
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/businesses/{{businessId}}/clients/{{clientUserId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "isBlocked": false
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.isBlocked: eq false
+}

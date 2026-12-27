@@ -1,0 +1,23 @@
+meta {
+  name: 02 Completar turno futuro
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/appointments/{{appointmentId}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Usa el turno futuro creado con "appointments / 02 Reservar". Debe responder 409 TOO_EARLY.
+}

@@ -8,6 +8,7 @@ import { BusinessesModule } from './businesses/businesses.module';
 import { validateEnv } from './config/env.validation';
 import { EmailModule } from './email/email.module';
 import { HealthModule } from './health/health.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -22,6 +23,7 @@ import { PrismaModule } from './prisma/prisma.module';
     ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 100 }]),
     PrismaModule,
     EmailModule,
+    NotificationsModule,
     AuthModule,
     BusinessesModule,
     AppointmentsModule,

@@ -1,0 +1,32 @@
+meta {
+  name: 01 Agenda del dueño
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/businesses/{{businessId}}/appointments?from=2026-12-20T00:00:00-05:00&to=2027-01-31T00:00:00-05:00
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.status === 200) {
+    const first = res.body.find((a) => a.notes === "PRUEBA-PASADO-1");
+    const second = res.body.find((a) => a.notes === "PRUEBA-PASADO-2");
+    if (first) bru.setVar("pastAppointmentId1", first.id);
+    if (second) bru.setVar("pastAppointmentId2", second.id);
+  }
+}
+
+docs {
+  Rango de ejemplo (máximo 62 días). Sin from/to, muestra desde hoy 7 días. Ajusta las fechas si ya pasaron.
+}

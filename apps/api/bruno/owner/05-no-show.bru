@@ -1,0 +1,20 @@
+meta {
+  name: 05 Marcar no asistió
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/appointments/{{pastAppointmentId2}}/no-show
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq "NO_SHOW"
+}

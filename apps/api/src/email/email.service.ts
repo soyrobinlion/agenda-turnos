@@ -95,7 +95,7 @@ export class EmailService {
     );
   }
 
-  private compose(
+  compose(
     to: string,
     subject: string,
     name: string,
@@ -123,7 +123,7 @@ export class EmailService {
     return { to, subject, html, text };
   }
 
-  private async deliver(message: EmailMessage): Promise<void> {
+  async deliver(message: EmailMessage): Promise<void> {
     try {
       await this.provider.send(message);
     } catch (error) {

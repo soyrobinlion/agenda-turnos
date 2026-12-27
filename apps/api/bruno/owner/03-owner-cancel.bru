@@ -1,0 +1,25 @@
+meta {
+  name: 03 Cancelar como dueño
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/appointments/{{appointmentId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "reason": "Imprevisto del negocio"
+  }
+}
+
+assert {
+  res.status: eq 204
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 06 Mis clientes
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/businesses/{{businessId}}/clients
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.length > 0) {
+    bru.setVar("clientUserId", res.body[0].userId);
+  }
+}

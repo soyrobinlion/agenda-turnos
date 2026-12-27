@@ -1,0 +1,20 @@
+meta {
+  name: 04 Marcar completado
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/businesses/{{businessId}}/appointments/{{pastAppointmentId1}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq "COMPLETED"
+}
