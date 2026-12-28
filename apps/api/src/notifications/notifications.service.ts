@@ -9,7 +9,7 @@ import {
   type PushProvider,
 } from './push.providers';
 
-interface DeliverInput {
+export interface DeliverInput {
   userId: string;
   businessId: string;
   type: string;
@@ -102,7 +102,7 @@ export class NotificationsService {
     });
   }
 
-  private async loadAppointment(appointmentId: string) {
+  async loadAppointment(appointmentId: string) {
     const appointment = await this.prisma.appointment.findUnique({
       where: { id: appointmentId },
       select: {
@@ -144,7 +144,7 @@ export class NotificationsService {
     };
   }
 
-  private async deliver(input: DeliverInput): Promise<void> {
+  async deliver(input: DeliverInput): Promise<void> {
     await this.sendPush(input);
     if (input.email) await this.sendEmail(input, input.email);
   }
