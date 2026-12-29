@@ -203,6 +203,7 @@ model Business {
   maxAdvanceDays            Int      @default(60)
   cancellationWindowMinutes Int      @default(120)
   requiresApproval          Boolean  @default(false) // futuro: turnos nacen PENDING
+  purgedAt DateTime? @db.Timestamptz(6) // cuándo se eliminaron sus datos (purga a los 90 días)
   isActive                  Boolean  @default(true)
   createdAt                 DateTime @default(now()) @db.Timestamptz(6)
   updatedAt                 DateTime @updatedAt @db.Timestamptz(6)
@@ -388,6 +389,7 @@ model Subscription {
   dataPurgeAt            DateTime?          @db.Timestamptz(6) // expiredAt + 90 días
   nextChargeAt           DateTime?          @db.Timestamptz(6) // programador de cobros propio
   failedAttempts         Int                @default(0)
+  paymentProcessingSince DateTime? @db.Timestamptz(6) // desde cuándo está "en proceso" el pago
   defaultPaymentSourceId String?            @db.Uuid
   createdAt              DateTime           @default(now()) @db.Timestamptz(6)
   updatedAt              DateTime           @updatedAt @db.Timestamptz(6)
